@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import FoodAssistantChat from "@/components/assistant/FoodAssistantChat";
+import { notFound } from "next/navigation";
+// import FoodAssistantChat from "@/components/assistant/FoodAssistantChat";
 
 export const metadata: Metadata = {
   title: "AI Food Assistant | Cafnet Ethiopia",
@@ -8,9 +9,14 @@ export const metadata: Metadata = {
 };
 
 export default function AssistantPage() {
+  // Assistant feature commented out from UI
+  notFound();
+
+  /*
   return (
     <div className="w-full bg-background min-h-screen">
       <FoodAssistantChat />
     </div>
   );
+  */
 }

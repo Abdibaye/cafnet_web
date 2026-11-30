@@ -10,7 +10,7 @@ const navItems = [
   { label: "Restaurants", href: "/restaurants" },
   { label: "Cafés", href: "/cafes" },
   { label: "Drinks & More", href: "/drinks" },
-  { label: "Food Assistant", href: "/assistant" },
+  // { label: "Food Assistant", href: "/assistant" },
 ];
 
 export default function Navbar() {
@@ -369,7 +369,7 @@ export default function Navbar() {
               )}
             </div>
 
-            <div className="border-b border-outline-variant py-5">
+            {/* <div className="border-b border-outline-variant py-5">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-secondary">Discovery</p>
               <Link
                 href="/assistant"
@@ -395,7 +395,7 @@ export default function Navbar() {
                   chevron_right
                 </span>
               </Link>
-            </div>
+            </div> */}
 
             <div className="border-b border-outline-variant py-5">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-secondary">Business</p>
