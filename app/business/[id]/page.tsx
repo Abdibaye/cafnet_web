@@ -137,7 +137,6 @@ export default async function BusinessProfile({
   const amenities = (profileData.tags || []).filter((tag: string) =>
     ["Credit card accepted", "Wi-Fi available", "Parking available", "Family friendly"].includes(tag),
   );
-  const highlights = (profileData.tags || []).filter((tag: string) => !amenities.includes(tag)).slice(0, 3);
 
   const formattedOpeningHours =
     typeof profileData.openingHours === "string"
@@ -229,7 +228,7 @@ export default async function BusinessProfile({
         >
           <div className="flex min-w-max gap-7">
             {[
-              ...(profileData.description || highlights.length > 0
+              ...(profileData.description
                 ? [["overview", "Overview"]]
                 : []),
               ["menu", "Menu"],
@@ -254,32 +253,13 @@ export default async function BusinessProfile({
 
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
           <main className="min-w-0">
-            {/* Overview / About / Highlights - Only shown if business actually has description or highlights */}
-            {(profileData.description || highlights.length > 0) && (
+            {/* Overview / About - Only shown if business actually has a description */}
+            {profileData.description && (
               <section id="overview" className="scroll-mt-36 border-b border-outline-variant pb-10">
-                {profileData.description && (
-                  <>
-                    <SectionHeading eyebrow="The place" title="About" />
-                    <p className="max-w-3xl text-[15px] leading-7 text-on-surface-variant whitespace-pre-line">
-                      {profileData.description}
-                    </p>
-                  </>
-                )}
-                {highlights.length > 0 && (
-                  <div className={profileData.description ? "mt-8" : ""}>
-                    <h3 className="mb-3 text-base font-bold text-on-surface">Highlights</h3>
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      {highlights.map((tag: string) => (
-                        <div key={tag} className="flex items-center gap-2 text-sm text-on-surface-variant">
-                          <span className="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">
-                            check_circle
-                          </span>
-                          {tag}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                <SectionHeading eyebrow="The place" title="About" />
+                <p className="max-w-3xl text-[15px] leading-7 text-on-surface-variant whitespace-pre-line">
+                  {profileData.description}
+                </p>
               </section>
             )}
 
